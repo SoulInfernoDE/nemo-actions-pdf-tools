@@ -59,6 +59,8 @@ def _cli_compress(files, args):
         result = doc.compress(settings, target)
         if result.status == "ok":
             print(f"{path} -> {result.path}: {result.original_size} -> {result.size} bytes")
+            if settings.verify and result.verified is None:
+                print(f"{path}: " + _("not checked visually"), file=sys.stderr)
         else:
             print(f"{path}: {result.status}")
         doc.close()

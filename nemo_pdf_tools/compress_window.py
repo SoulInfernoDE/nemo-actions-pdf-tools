@@ -67,6 +67,24 @@ def resolution_text(dpi):
     return _("low, fine details get lost")
 
 
+def result_text(result, check_wanted):
+    """Status shown for a finished file."""
+    if result.status == "not_smaller":
+        return _("Already optimal, no file written")
+    if result.status != "ok":
+        return _("Cancelled")
+    text = _("Saved: {size} (−{pct} %)").format(
+        size=format_size(result.size), pct=round(100 * (1 - result.size / result.original_size)))
+    if result.fallback:
+        text += " · " + _("lossless only, images could not be changed safely")
+    elif result.skipped_images:
+        text += " · " + ngettext("{n} image kept as it was", "{n} images kept as they were",
+                                 result.skipped_images).format(n=result.skipped_images)
+    if check_wanted and result.verified is None:
+        text += " · " + _("not checked visually")
+    return text
+
+
 class CompareView(Gtk.DrawingArea):
     """Before/after image with a draggable divider."""
 
@@ -258,7 +276,7 @@ class CompressWindow(Gtk.Window):
             ("remove_extras", _("Remove page thumbnails and private editor data")),
             ("remove_metadata", _("Remove document properties (title, author, …)")),
             ("linearize", _("Optimise for fast web view")),
-            ("verify", _("Check every changed page visually afterwards")),
+            ("verify", _("Check every page visually afterwards")),
         )
         for row, (key, text) in enumerate(options, start=2):
             check = Gtk.CheckButton(label=text)
@@ -644,18 +662,7 @@ class CompressWindow(Gtk.Window):
                 state.result = result
                 if result.status == "ok":
                     self.written.append(result.path)
-                    text = _("Saved: {size} (−{pct} %)").format(
-                        size=format_size(result.size), pct=round(100 * (1 - result.size / result.original_size)))
-                    if result.fallback:
-                        text += " · " + _("lossless only, images could not be changed safely")
-                    elif result.skipped_images:
-                        text += " · " + ngettext("{n} image kept as it was", "{n} images kept as they were",
-                                                 result.skipped_images).format(n=result.skipped_images)
-                elif result.status == "not_smaller":
-                    text = _("Already optimal, no file written")
-                else:
-                    text = _("Cancelled")
-                self.store[state.iter][4] = text
+                self.store[state.iter][4] = result_text(result, settings.verify)
 
             def failed(exc, state=state):
                 state.result = compress.CompressResult("error", state.size)

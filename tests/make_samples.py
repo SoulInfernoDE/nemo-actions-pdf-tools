@@ -121,6 +121,8 @@ def build(out_dir, photo_path=None):
     add_page(pdf, font, {"C": image_stream(pdf, cmyk)}, [("C", 50, 400, 288, 288 * photo.height / photo.width)], "CMYK Flate")
     add_page(pdf, font, {"C": image_stream(pdf, cmyk, jpeg_quality=97)},
              [("C", 50, 400, 288, 288 * photo.height / photo.width)], "CMYK JPEG")
+    add_page(pdf, font, {"C": image_stream(pdf, cmyk, jpeg_quality=97, Decode=pikepdf.Array([1, 0] * 4))},
+             [("C", 50, 400, 288, 288 * photo.height / photo.width)], "CMYK JPEG inverted")
     pdf.save(out / "cmyk.pdf")
 
     # 5. Soft mask, stencil mask, indexed image and a form used twice.

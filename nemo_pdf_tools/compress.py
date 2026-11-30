@@ -311,7 +311,7 @@ class CompressResult:
     size: int = 0
     path: Path | None = None
     skipped_images: int = 0
-    verified: bool | None = None  # None: rendering not available
+    verified: bool | None = None  # None: not checked
     fallback: bool = False
 
 
@@ -608,17 +608,21 @@ class Document:
         exclude = set()
         attempt_settings = settings
         fallback = False
-        for attempt in range(3):
+        for attempt in range(4):
             tmp = self._compress_once(attempt_settings, out_path.parent, exclude, progress, cancel)
             verified = None
             if settings.verify and verify.available():
                 progress(0.9, "verify")
-                changed_pages = self._changed_pages(attempt_settings, exclude)
-                bad = verify.failing_pages(self.path, tmp, changed_pages, cancel)
-                if cancel():
+                pages = self._pages_to_check(attempt_settings, exclude)
+                try:
+                    bad = verify.failing_pages(self.path, tmp, pages, cancel,
+                                               progress=lambda f: progress(0.9 + 0.1 * f, "verify"))
+                    if cancel():
+                        raise Cancelled()
+                except BaseException:
                     os.unlink(tmp)
-                    raise Cancelled()
-                verified = not bad
+                    raise
+                verified = None if bad is None else not bad
                 if bad:
                     os.unlink(tmp)
                     if attempt == 0:
@@ -627,6 +631,9 @@ class Document:
                     else:
                         attempt_settings = replace(settings, max_dpi=None, jpeg_quality=None)
                         fallback = True
+                        if attempt == 2:
+                            # Even lossless image work breaks a page.
+                            exclude = {e.objgen for e in self.images}
                     continue
             break
         else:
@@ -640,23 +647,21 @@ class Document:
         os.replace(tmp, out_path)
         return CompressResult("ok", self.size, size, out_path, len(exclude), verified, fallback)
 
-    def _changed_pages(self, settings, exclude):
-        pages = set()
-        unknown = False
-        for entry in self.images:
-            plan = images.make_plan(entry, settings, best=True)
-            if entry.objgen in exclude or not plan:
-                continue
-            r = self._cached(entry, settings, plan)
-            if r is not None and not r.accepted:
-                continue
-            if entry.pages:
-                pages |= entry.pages
+    def _pages_to_check(self, settings, exclude):
+        """Every page, unless no image was changed at all.
+
+        The pages recorded for an image are not enough: it can also be drawn
+        by annotations, patterns or Type 3 fonts, which are not scanned.
+        """
+        if not exclude:
+            for entry in self.images:
+                plan = images.make_plan(entry, settings, best=True)
+                r = self._cached(entry, settings, plan) if plan else None
+                if plan and (r is None or r.accepted):
+                    break
             else:
-                unknown = True
-        if unknown or self.unscanned_pages:
-            pages |= set(range(min(self.page_count, verify.MAX_PAGES)))
-        return verify.pick_pages(self.page_count, pages)
+                return []
+        return list(range(self.page_count))
 
     def _compress_once(self, settings, out_dir, exclude, progress, cancel):
         progress(0.0, "prepare")

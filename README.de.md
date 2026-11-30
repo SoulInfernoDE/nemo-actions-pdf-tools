@@ -49,7 +49,7 @@ Dieses Werkzeug arbeitet stattdessen wie „Dateigröße reduzieren“ in Acroba
 - **Fünf Stufen oder ein freier Regler** von *Verlustfrei* bis *Maximal*. Unter *Erweiterte Einstellungen* lassen sich Zielauflösung und JPEG-Qualität direkt einstellen.
 - **Live-Schätzung beim Verschieben des Reglers**: erwartete Dateigröße, Bildqualität (SSIM, ein Maß dafür, wie ähnlich das Ergebnis aussieht), niedrigste verbleibende Auflösung und was mit wie vielen Bildern passiert. Große Dokumente werden anhand einer Stichprobe ihrer Bilder geschätzt, die Werte erscheinen also binnen einer Sekunde.
 - **Vorher/Nachher-Vorschau**: der detailreichste Ausschnitt des größten Bildes bei 100, 200 oder 400 % Zoom, mit verschiebbarer Trennlinie.
-- **Visuelle Prüfung**: Danach wird jede geänderte Seite gerendert und mit dem Original verglichen. Bilder, die eine Seite sichtbar verändern würden, bleiben unverändert; sieht trotzdem etwas falsch aus, wird nur verlustfrei optimiert.
+- **Visuelle Prüfung**: Wurde ein Bild geändert, wird jede Seite des Ergebnisses in niedriger Auflösung gerendert und mit dem Original verglichen. Bilder, die eine Seite sichtbar verändern würden, bleiben unverändert; sieht trotzdem etwas falsch aus, wird nur verlustfrei optimiert. Ein Ergebnis, das sich nicht öffnen oder rendern lässt, wird nicht geschrieben; lässt sich schon das Original nicht rendern, steht im Status, dass die Datei nicht geprüft wurde.
 - Speichert neben dem Original (`name_verkleinert.pdf`), in einem gewählten Ordner oder ersetzt das Original (das in den Papierkorb wandert). Wäre das Ergebnis nicht kleiner, wird nichts geschrieben.
 
 | Stufe | Bilder verkleinert ab | JPEG-Qualität | Geeignet für |
@@ -172,10 +172,14 @@ Englisch und Deutsch, je nach Systemsprache. Für eine weitere Sprache deren Kü
 
 ## Entwicklung
 
-`tests/make_samples.py` erzeugt Test-PDFs (Fotos, Schwarz-Weiß-Scans, als Farbe gespeicherte Graustufen-Scans, CMYK, invertiertes CMYK im Photoshop-Stil, Soft- und Stencil-Masken, Duplikate). `tests/run_compress.py` komprimiert sie auf mehreren Stufen und vergleicht jedes Ergebnis mit dem Original, indem es beide mit einem unabhängigen Renderer (`pdftoppm`) rendert.
+`tests/make_samples.py` erzeugt Test-PDFs (Fotos, Schwarz-Weiß-Scans, als Farbe gespeicherte Graustufen-Scans, CMYK, invertiertes CMYK im Photoshop-Stil, Soft- und Stencil-Masken, Duplikate). `tests/run_compress.py` komprimiert sie auf mehreren Stufen und vergleicht jedes Ergebnis mit dem Original, indem es beide mit dem separaten Programm `pdftoppm` rendert. `tests/test_verify.py` macht absichtlich Bilder kaputt und stellt sicher, dass die visuelle Prüfung es bemerkt.
 
 ```bash
 /usr/bin/python3 tests/make_samples.py /tmp/samples && /usr/bin/python3 tests/run_compress.py /tmp/samples /tmp/out 0 50 100
+```
+
+```bash
+/usr/bin/python3 tests/test_verify.py
 ```
 
 ## Lizenz

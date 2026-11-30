@@ -49,7 +49,7 @@ This tool works like Acrobat's "Reduce file size" instead: **text, fonts and vec
 - **Five levels or a free slider** from *Lossless* to *Maximum*. Under *Advanced settings* the target resolution and JPEG quality can be set directly.
 - **Live estimate while you move the slider**: expected file size, image quality (SSIM, a measure of how similar the result looks), lowest remaining resolution and what happens to how many images. Large documents are estimated from a sample of their images, so the numbers appear within a second.
 - **Before/after preview**: the most detailed spot of the largest image at 100, 200 or 400 % zoom, with a divider you can drag.
-- **Visual check**: afterwards every changed page is rendered and compared with the original. Images that would change a page visibly are left as they were, and if anything still looks wrong, only lossless optimisation is used.
+- **Visual check**: if any image was changed, every page of the result is rendered at low resolution and compared with the original. Images that would change a page visibly are left as they were, and if anything still looks wrong, only lossless optimisation is used. A result that cannot be opened or rendered is not written; if the original itself cannot be rendered, the status says that the file was not checked.
 - Saves next to the original (`name_compressed.pdf`), into a chosen folder, or replaces the original (which goes to the trash). Nothing is written if the result would not be smaller.
 
 | Level | Images reduced above | JPEG quality | Good for |
@@ -172,10 +172,14 @@ English and German, picked from the system language. To add a language, add its 
 
 ## Development
 
-`tests/make_samples.py` builds test PDFs (photos, black-and-white scans, gray scans stored as colour, CMYK, Photoshop-style inverted CMYK, soft and stencil masks, duplicates). `tests/run_compress.py` compresses them at several levels and compares every result with the original by rendering it with an independent renderer (`pdftoppm`).
+`tests/make_samples.py` builds test PDFs (photos, black-and-white scans, gray scans stored as colour, CMYK, Photoshop-style inverted CMYK, soft and stencil masks, duplicates). `tests/run_compress.py` compresses them at several levels and compares every result with the original by rendering both with the separate program `pdftoppm`. `tests/test_verify.py` breaks images on purpose and makes sure the visual check notices.
 
 ```bash
 /usr/bin/python3 tests/make_samples.py /tmp/samples && /usr/bin/python3 tests/run_compress.py /tmp/samples /tmp/out 0 50 100
+```
+
+```bash
+/usr/bin/python3 tests/test_verify.py
 ```
 
 ## License

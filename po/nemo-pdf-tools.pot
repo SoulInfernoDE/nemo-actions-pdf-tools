@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nemo-pdf-tools\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-21 20:41+0200\n"
+"POT-Creation-Date: 2026-11-30 02:23+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -118,35 +118,39 @@ msgstr ""
 msgid "Reorder, rotate or delete single pages"
 msgstr ""
 
-#: nemo_pdf_tools/cli.py:76
+#: nemo_pdf_tools/cli.py:63 nemo_pdf_tools/compress_window.py:84
+msgid "not checked visually"
+msgstr ""
+
+#: nemo_pdf_tools/cli.py:78
 #, python-brace-format
 msgid "Automatic update check: {state}"
 msgstr ""
 
-#: nemo_pdf_tools/cli.py:76
+#: nemo_pdf_tools/cli.py:78
 msgid "off"
 msgstr ""
 
-#: nemo_pdf_tools/cli.py:76
+#: nemo_pdf_tools/cli.py:78
 msgid "on"
 msgstr ""
 
-#: nemo_pdf_tools/cli.py:81
+#: nemo_pdf_tools/cli.py:83
 #, python-brace-format
 msgid "The update check failed: {error}"
 msgstr ""
 
-#: nemo_pdf_tools/cli.py:84
+#: nemo_pdf_tools/cli.py:86
 #, python-brace-format
 msgid "{name} {version} is up to date."
 msgstr ""
 
-#: nemo_pdf_tools/cli.py:86
+#: nemo_pdf_tools/cli.py:88
 #, python-brace-format
 msgid "Installing version {version}…"
 msgstr ""
 
-#: nemo_pdf_tools/cli.py:110
+#: nemo_pdf_tools/cli.py:112
 msgid "PDF Arranger is not installed."
 msgstr ""
 
@@ -238,352 +242,352 @@ msgstr ""
 msgid "low, fine details get lost"
 msgstr ""
 
-#: nemo_pdf_tools/compress_window.py:84
-msgid "Drag to compare the original (left) with the result (right)."
+#: nemo_pdf_tools/compress_window.py:73
+msgid "Already optimal, no file written"
 msgstr ""
 
-#: nemo_pdf_tools/compress_window.py:130
-msgid "Original"
+#: nemo_pdf_tools/compress_window.py:75 nemo_pdf_tools/compress_window.py:669
+msgid "Cancelled"
 msgstr ""
 
-#: nemo_pdf_tools/compress_window.py:130
-msgid "Result"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:155
-msgid "Compress PDF files"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:183 nemo_pdf_tools/compress_window.py:498
-msgid "Analysing…"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:185 nemo_pdf_tools/merge_window.py:73
-msgid "File"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:185 nemo_pdf_tools/dialogs.py:272
-#: nemo_pdf_tools/merge_window.py:78
-msgid "Pages"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:185
-msgid "Size"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:186
-msgid "Estimated"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:186
-msgid "Status"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:209
-msgid "Compression level"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:229
-msgid "Strength"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:243
-msgid "Advanced settings"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:250
-msgid "Reduce images above"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:252
-msgid "dpi"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:253
-msgid "JPEG quality"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:257
-msgid "Store colour images without colour as grayscale"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:258
-msgid "Remove page thumbnails and private editor data"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:259
-msgid "Remove document properties (title, author, …)"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:260
-msgid "Optimise for fast web view"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:261
-msgid "Check every changed page visually afterwards"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:269
-msgid ""
-"Renders original and result and compares them. Images that would change a "
-"page visibly are left untouched."
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:274
-msgid "Expected result"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:284
-msgid "File size"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:285
-msgid "Image quality"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:286 nemo_pdf_tools/dialogs.py:270
-msgid "Resolution"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:287
-msgid "Images"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:302
-msgid ""
-"Text, fonts and vector graphics are never changed, so letters cannot go "
-"missing. Only images are optimised."
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:309
-msgid "Preview"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:313
-msgid "Zoom level of the preview, like in a PDF viewer"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:328
-msgid "Save"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:329
-msgid "Next to the original"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:330
-msgid "In folder:"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:331 nemo_pdf_tools/dialogs.py:77
-#: nemo_pdf_tools/merge_window.py:144
-msgid "Choose target folder"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:334
-msgid "Replace original"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:335
-msgid "The original is moved to the trash, so it can be restored."
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:344 nemo_pdf_tools/dialogs.py:57
-#: nemo_pdf_tools/merge_window.py:155
-msgid "Show in folder"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:347 nemo_pdf_tools/dialogs.py:65
-#: nemo_pdf_tools/merge_window.py:173 nemo_pdf_tools/merge_window.py:248
-msgid "_Cancel"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:349
-msgid "_Compress"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:440
-msgid "Lossless: only the file structure and the image encoding are optimised."
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:443
-#, python-brace-format
-msgid ""
-"Images above {dpi} dpi are reduced to {dpi} dpi, photos are stored as JPEG "
-"with quality {q}."
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:523
-msgid "No image in this file changes visibly at this level."
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:525
-msgid "This file contains no images. Only its structure is optimised."
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:532
-#, python-brace-format
-msgid "Page {n}"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:534
-#, python-brace-format
-msgid "{a} → {b} dpi"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:535
-msgid "most detailed area of the largest image"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:542
-msgid "Calculating…"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:547
-#, python-brace-format
-msgid "{old} → ≈ {new} (−{pct} %)"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:550
-#, python-brace-format
-msgid "{old} → no noticeable saving"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:552
-msgid "still analysing"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:559
-msgid "Lossless, identical content"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:564
-#, python-brace-format
-msgid "{label} (SSIM {value})"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:568
-msgid "Unchanged, no photo is re-encoded"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:574
-#, python-brace-format
-msgid "at least {dpi} dpi, {label}"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:577
-msgid "unchanged"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:583
-#, python-brace-format
-msgid "{n} image"
-msgid_plural "{n} images"
-msgstr[0] ""
-msgstr[1] ""
-
-#: nemo_pdf_tools/compress_window.py:585
-#, python-brace-format
-msgid "{n} optimised"
-msgid_plural "{n} optimised"
-msgstr[0] ""
-msgstr[1] ""
-
-#: nemo_pdf_tools/compress_window.py:587
-#, python-brace-format
-msgid "{n} reduced in resolution"
-msgid_plural "{n} reduced in resolution"
-msgstr[0] ""
-msgstr[1] ""
-
-#: nemo_pdf_tools/compress_window.py:589
-#, python-brace-format
-msgid "{n} turned into grayscale"
-msgid_plural "{n} turned into grayscale"
-msgstr[0] ""
-msgstr[1] ""
-
-#: nemo_pdf_tools/compress_window.py:591
-msgid "estimated from a sample"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:597
-msgid "A digital signature will become invalid."
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:599
-msgid "PDF/A files keep their metadata; check archival conformance afterwards."
-msgstr ""
-
-#. TRANSLATORS: appended to the file name of compressed copies
-#: nemo_pdf_tools/compress_window.py:607
-msgid "_compressed"
-msgstr ""
-
-#: nemo_pdf_tools/compress_window.py:647
+#: nemo_pdf_tools/compress_window.py:76
 #, python-brace-format
 msgid "Saved: {size} (−{pct} %)"
 msgstr ""
 
-#: nemo_pdf_tools/compress_window.py:650
+#: nemo_pdf_tools/compress_window.py:79
 msgid "lossless only, images could not be changed safely"
 msgstr ""
 
-#: nemo_pdf_tools/compress_window.py:652
+#: nemo_pdf_tools/compress_window.py:81
 #, python-brace-format
 msgid "{n} image kept as it was"
 msgid_plural "{n} images kept as they were"
 msgstr[0] ""
 msgstr[1] ""
 
-#: nemo_pdf_tools/compress_window.py:655
-msgid "Already optimal, no file written"
+#: nemo_pdf_tools/compress_window.py:102
+msgid "Drag to compare the original (left) with the result (right)."
 msgstr ""
 
-#: nemo_pdf_tools/compress_window.py:657 nemo_pdf_tools/compress_window.py:662
-msgid "Cancelled"
+#: nemo_pdf_tools/compress_window.py:148
+msgid "Original"
 msgstr ""
 
-#: nemo_pdf_tools/compress_window.py:669
+#: nemo_pdf_tools/compress_window.py:148
+msgid "Result"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:173
+msgid "Compress PDF files"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:201 nemo_pdf_tools/compress_window.py:516
+msgid "Analysing…"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:203 nemo_pdf_tools/merge_window.py:73
+msgid "File"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:203 nemo_pdf_tools/dialogs.py:272
+#: nemo_pdf_tools/merge_window.py:78
+msgid "Pages"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:203
+msgid "Size"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:204
+msgid "Estimated"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:204
+msgid "Status"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:227
+msgid "Compression level"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:247
+msgid "Strength"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:261
+msgid "Advanced settings"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:268
+msgid "Reduce images above"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:270
+msgid "dpi"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:271
+msgid "JPEG quality"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:275
+msgid "Store colour images without colour as grayscale"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:276
+msgid "Remove page thumbnails and private editor data"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:277
+msgid "Remove document properties (title, author, …)"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:278
+msgid "Optimise for fast web view"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:279
+msgid "Check every page visually afterwards"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:287
+msgid ""
+"Renders original and result and compares them. Images that would change a "
+"page visibly are left untouched."
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:292
+msgid "Expected result"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:302
+msgid "File size"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:303
+msgid "Image quality"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:304 nemo_pdf_tools/dialogs.py:270
+msgid "Resolution"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:305
+msgid "Images"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:320
+msgid ""
+"Text, fonts and vector graphics are never changed, so letters cannot go "
+"missing. Only images are optimised."
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:327
+msgid "Preview"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:331
+msgid "Zoom level of the preview, like in a PDF viewer"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:346
+msgid "Save"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:347
+msgid "Next to the original"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:348
+msgid "In folder:"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:349 nemo_pdf_tools/dialogs.py:77
+#: nemo_pdf_tools/merge_window.py:144
+msgid "Choose target folder"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:352
+msgid "Replace original"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:353
+msgid "The original is moved to the trash, so it can be restored."
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:362 nemo_pdf_tools/dialogs.py:57
+#: nemo_pdf_tools/merge_window.py:155
+msgid "Show in folder"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:365 nemo_pdf_tools/dialogs.py:65
+#: nemo_pdf_tools/merge_window.py:173 nemo_pdf_tools/merge_window.py:248
+msgid "_Cancel"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:367
+msgid "_Compress"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:458
+msgid "Lossless: only the file structure and the image encoding are optimised."
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:461
+#, python-brace-format
+msgid ""
+"Images above {dpi} dpi are reduced to {dpi} dpi, photos are stored as JPEG "
+"with quality {q}."
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:541
+msgid "No image in this file changes visibly at this level."
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:543
+msgid "This file contains no images. Only its structure is optimised."
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:550
+#, python-brace-format
+msgid "Page {n}"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:552
+#, python-brace-format
+msgid "{a} → {b} dpi"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:553
+msgid "most detailed area of the largest image"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:560
+msgid "Calculating…"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:565
+#, python-brace-format
+msgid "{old} → ≈ {new} (−{pct} %)"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:568
+#, python-brace-format
+msgid "{old} → no noticeable saving"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:570
+msgid "still analysing"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:577
+msgid "Lossless, identical content"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:582
+#, python-brace-format
+msgid "{label} (SSIM {value})"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:586
+msgid "Unchanged, no photo is re-encoded"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:592
+#, python-brace-format
+msgid "at least {dpi} dpi, {label}"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:595
+msgid "unchanged"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:601
+#, python-brace-format
+msgid "{n} image"
+msgid_plural "{n} images"
+msgstr[0] ""
+msgstr[1] ""
+
+#: nemo_pdf_tools/compress_window.py:603
+#, python-brace-format
+msgid "{n} optimised"
+msgid_plural "{n} optimised"
+msgstr[0] ""
+msgstr[1] ""
+
+#: nemo_pdf_tools/compress_window.py:605
+#, python-brace-format
+msgid "{n} reduced in resolution"
+msgid_plural "{n} reduced in resolution"
+msgstr[0] ""
+msgstr[1] ""
+
+#: nemo_pdf_tools/compress_window.py:607
+#, python-brace-format
+msgid "{n} turned into grayscale"
+msgid_plural "{n} turned into grayscale"
+msgstr[0] ""
+msgstr[1] ""
+
+#: nemo_pdf_tools/compress_window.py:609
+msgid "estimated from a sample"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:615
+msgid "A digital signature will become invalid."
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:617
+msgid "PDF/A files keep their metadata; check archival conformance afterwards."
+msgstr ""
+
+#. TRANSLATORS: appended to the file name of compressed copies
+#: nemo_pdf_tools/compress_window.py:625
+msgid "_compressed"
+msgstr ""
+
+#: nemo_pdf_tools/compress_window.py:676
 msgid "Optimising images"
 msgstr ""
 
-#: nemo_pdf_tools/compress_window.py:669
+#: nemo_pdf_tools/compress_window.py:676
 msgid "Preparing"
 msgstr ""
 
-#: nemo_pdf_tools/compress_window.py:669
+#: nemo_pdf_tools/compress_window.py:676
 msgid "Saving"
 msgstr ""
 
-#: nemo_pdf_tools/compress_window.py:670
+#: nemo_pdf_tools/compress_window.py:677
 msgid "Checking pages"
 msgstr ""
 
-#: nemo_pdf_tools/compress_window.py:673
+#: nemo_pdf_tools/compress_window.py:680
 #, python-brace-format
 msgid "{name} ({n} of {count})"
 msgstr ""
 
-#: nemo_pdf_tools/compress_window.py:682
+#: nemo_pdf_tools/compress_window.py:689
 #, python-brace-format
 msgid "Done: {old} → {new}"
 msgstr ""
 
-#: nemo_pdf_tools/compress_window.py:685
+#: nemo_pdf_tools/compress_window.py:692
 msgid "PDF files compressed"
 msgstr ""
 
-#: nemo_pdf_tools/compress_window.py:685
+#: nemo_pdf_tools/compress_window.py:692
 #, python-brace-format
 msgid "{old} → {new}"
 msgstr ""
 
-#: nemo_pdf_tools/compress_window.py:688
+#: nemo_pdf_tools/compress_window.py:695
 msgid "Done, no file was written"
 msgstr ""
 
-#: nemo_pdf_tools/compress_window.py:689 nemo_pdf_tools/dialogs.py:130
+#: nemo_pdf_tools/compress_window.py:696 nemo_pdf_tools/dialogs.py:130
 #: nemo_pdf_tools/merge_window.py:330 nemo_pdf_tools/ui_common.py:294
 msgid "_Close"
 msgstr ""

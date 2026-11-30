@@ -17,7 +17,6 @@ except (ImportError, ValueError):
     Poppler = None
 
 RENDER_DPI = 50
-MAX_PAGES = 80
 # Mean absolute difference (0..255) and share of strongly changed pixels
 # above which a page counts as broken.
 MEAN_LIMIT = 8.0
@@ -52,35 +51,47 @@ def render_gray(doc, index, dpi=RENDER_DPI):
     return rgb.mean(axis=2)
 
 
-def pick_pages(page_count, candidates):
-    pages = sorted(p for p in candidates if 0 <= p < page_count)
-    if len(pages) > MAX_PAGES:
-        step = len(pages) / MAX_PAGES
-        pages = [pages[int(i * step)] for i in range(MAX_PAGES)]
-    return pages
+def failing_pages(original, compressed, pages, cancel=None, password=None, progress=None):
+    """Pages that differ visibly, [] if there are none.
 
-
-def failing_pages(original, compressed, pages, cancel=None, password=None):
-    """Pages that differ visibly. Returns None if rendering is unavailable."""
-    if Poppler is None or not pages:
-        return None if Poppler is None else []
+    None means the comparison was not possible: rendering is unavailable, or
+    the original itself cannot be opened or rendered. A result that fails
+    where the original works counts as broken.
+    """
+    if Poppler is None:
+        return None
     try:
         doc_a = _open(original, password)
-        doc_b = _open(compressed, password)
     except Exception:
         return None
-    if doc_a.get_n_pages() != doc_b.get_n_pages():
-        return list(pages)
+    count = doc_a.get_n_pages()
+    try:
+        doc_b = _open(compressed, password)
+    except Exception:
+        return list(range(count))
+    if doc_b.get_n_pages() != count:
+        return list(range(count))
     bad = []
-    for index in pages:
+    complete = True
+    for n, index in enumerate(pages):
         if cancel is not None and cancel():
             break
-        a = render_gray(doc_a, index)
-        b = render_gray(doc_b, index)
+        if progress is not None:
+            progress(n / len(pages))
+        try:
+            a = render_gray(doc_a, index)
+        except Exception:
+            complete = False
+            continue
+        try:
+            b = render_gray(doc_b, index)
+        except Exception:
+            bad.append(index)
+            continue
         if a.shape != b.shape:
             bad.append(index)
             continue
         diff = np.abs(a - b)
         if float(diff.mean()) > MEAN_LIMIT or np.count_nonzero(diff > BIG_DIFF) > diff.size * BIG_SHARE:
             bad.append(index)
-    return bad
+    return bad if bad or complete else None
