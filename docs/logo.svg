@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2fb8a6"/>
+      <stop offset="1" stop-color="#14706f"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#background)"/>
+  <!-- Second sheet: several files, merge and split -->
+  <rect x="26" y="34" width="58" height="80" rx="7" fill="#ffffff" fill-opacity="0.4"/>
+  <!-- Front sheet with folded corner -->
+  <path d="M47 20 H82 L104 42 V99 a7 7 0 0 1 -7 7 H47 a7 7 0 0 1 -7 -7 V27 a7 7 0 0 1 7 -7 Z" fill="#ffffff"/>
+  <path d="M82 20 L104 42 H88 a6 6 0 0 1 -6 -6 Z" fill="#b5e3dc"/>
+  <!-- Arrows pressing a line of content together: compress -->
+  <path d="M72 35 V51 M64 44 L72 52 L80 44" fill="none" stroke="#14706f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M54 64 H90" fill="none" stroke="#f2a73b" stroke-width="7" stroke-linecap="round"/>
+  <path d="M72 93 V77 M64 84 L72 76 L80 84" fill="none" stroke="#14706f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,6 +1,12 @@
-# nemo-actions-pdf-tools
+<p align="center">
+  <img src="docs/logo.svg" width="128" alt="PDF Tools logo">
+</p>
 
-*[Deutsche Fassung](README.de.md)*
+<h1 align="center">nemo-actions-pdf-tools</h1>
+
+<p align="center">
+  <b>English</b> · <a href="README.de.md">Deutsch</a>
+</p>
 
 PDF tools for the right-click menu of the Nemo file manager (Linux Mint / Cinnamon).
 All tools sit in one tidy submenu, **PDF files ▸**, which only appears for PDFs and images:
