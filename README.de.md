@@ -1,8 +1,8 @@
+<h1 align="center">nemo-actions-pdf-tools</h1>
+
 <p align="center">
   <img src="docs/logo.svg" width="128" alt="PDF-Tools-Logo">
 </p>
-
-<h1 align="center">nemo-actions-pdf-tools</h1>
 
 <p align="center">
   <a href="README.md">English</a> · <b>Deutsch</b>
